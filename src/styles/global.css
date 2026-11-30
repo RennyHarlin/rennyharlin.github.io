@@ -57,6 +57,11 @@ html.dark .astro-code span {
   overflow-x: clip;
 }
 
+.prose p,
+.prose li {
+  text-align: justify;
+}
+
 /* Wide equations scroll instead of overflowing on phones. */
 .katex-display {
   overflow-x: auto;
