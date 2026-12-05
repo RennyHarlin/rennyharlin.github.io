@@ -128,12 +128,7 @@ Skills are extremely powerful when it comes to cost savings and work efficiency,
 Here is my laymans guide to agent skills 🫣
 
 A skill is just a folder containing the following files:
-
-expense-report/
-├── SKILL.md        ← required: name, description, instructions
-├── scripts/        ← optional: code the agent can run
-├── references/     ← optional: extra docs, read only if needed
-└── assets/         ← optional: templates and images
+![skill folder](/imgs/agents/skill.png)
 
 The SKILL.md file has two parts:
 1. The first is a name and a short description, which tell the agent what the skill does and when to use it. 
@@ -160,7 +155,7 @@ To know more about skills, please refer this [site](https://agentskills.io/home)
 
 **I know I didn't do justice to MCP and agent skills, both topics deserve a separate blog on thier own. But the main aim of this blog is to introduce the concepts to the reader. For indepth understanding about the concepts on how to configure MCP and how to create agent skills, please refer the cited official web pages.**
 
-Here's is my hot take,
+Here is my hot take,
 > Every organization has to maintain a centralized MCP registry and Skills repository, which are regularly kept up to date. Teams inside the org can utilize these resources with their agents to reduce their manual effort up to 70%.
 
 I hope you, the reader loved this blog. Any feedback, suggestions, etc. feel free to drop them to my inbox.
