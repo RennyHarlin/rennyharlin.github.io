@@ -127,7 +127,7 @@ Skills are extremely powerful when it comes to cost savings and work efficiency,
 
 Here is my laymans guide to agent skills 🫣
 
-A skill is just a folder containing the following files:
+A skill just a folder. The below is an example of an **expense-report** skill folder structure. All skills follow a similar structure.
 ![skill folder](/imgs/agents/skill.png)
 
 The SKILL.md file has two parts:
