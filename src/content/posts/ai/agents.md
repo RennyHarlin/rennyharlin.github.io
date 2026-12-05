@@ -1,9 +1,9 @@
 ---
 title: 'Agentic Wonderland - 1'
 description: "Exploring agents from first principles."
-date: 2026-11-19
+date: 2026-12-05
 topics: ["Artificial Intelligence"]
-draft: true
+draft: false
 ---
 
 Ahhh..agent here, agent there, agents are everywhere!!
@@ -75,7 +75,7 @@ Suppose the user says, "I want to build an AI agent using python and claude opus
 
 The following tools are available to the agent for updating the LTM,
 1. ADD - Store that the user is building an AI agent in python with claude opus 5.5 as the model
-2. UPDATE - Suppose the user decides to switch to javascript at some point, the stored memory of python has to updated to javascript
+2. UPDATE - Suppose the user decides to switch to javascript at some point, the stored memory of python has to be updated to javascript
 3. DELETE - Suppose the user decides, a feature is no longer required. All references to the old feature has to be removed
 
 The following tools are available to the agent for updating the STM,
@@ -95,24 +95,81 @@ Any harness out there sandwiches the user's query with some extra information be
 4. Memory - Relevant information from the memory retrieved from the STM and LTM memory stores.
 5. Current user prompt - The current demand of the user
 
-And yes, before you ask it...we do have to pay for the input token cost for the context. Uhh..again if harness developers find a way to add more stuff to the context, they can pretty much extort a lot of money from us. I think I'll discuss on cost in a separate section.
+And yes, before you ask it...we do have to pay for the input token cost for the context. Uhh..again if harness developers find a way to add more stuff to the context, they can pretty much extort a lot of money from us :(
 
 **Alright! We have seen through all the fundamental building blocks of an AI Agent. Kudos to you for making it this far**
 
 There are still a few things I'd like to cover in this blog :)
 ### MCP (Model Context Protocol)
-By default agents cannot connect to external systems, unless the external system comes with a cli (command line interface) attached. In such cases, the agent can interact with the external system using the cli. Otherwise, developers have to write plugins to connect the agent to the external system's api. But, this became a tedious and repititive task. Imagine this, let's say you want to connect your agent to a database. Several developers would have faced the same problem as you, and some would have even written their own implementation. These lead to repititive plugins being written to solve the same problem. To solve this problem, an open standard called "Model Context Protocol" was introduced.
+By default agents cannot connect to external systems, unless the external system comes with a cli (command line interface) attached. In such cases, the agent can interact with the external system using the cli. Otherwise, developers have to write plugins to connect the agent to the external system's api. But, this became a tedious and repititive task. Imagine this, let's say you want to connect your agent to a database. Several developers would have faced the same problem as you, and some would have even written their own implementation. These lead to repititive plugins being written to solve the same problem. To solve this problem, an open standard called "Model Context Protocol" was introduced by Anthropic.
 
 This protocol is like the USB-C for AI applications to connected with external systems. Just like how USB-C provides a standard way to connect electronic devices, MCP provides a standard way to connect AI applications to external systems.
 
 ![MCP image](/imgs/agents/mcp.png)
-This is an image taken from [MCP site](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro), this helps you understand how useful MCP is.
+This is an image taken from [MCP site](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro), this helps you understand how useful MCP is. The site is pretty cool, although I'm just giving you an idea about what MCP is in this blog, the site covers every aspect of MCP in great detail from introduction to setup.
 
 ### Skills
 
+Imagine a smart new colleague on their first day. They're capable, but they don't know your company's way of doing things. You could hand them a 2,000-page policy binder and hope they remember the right parts. A better approach is a shelf of short how-to guides: "How we write customer emails," "How we file expenses," "How we review a document before it goes out." They pull down the one that matches the job in front of them.
 
-### Cost
-### Prompt caching
+A skill is one of those guides. The AI agent is the colleague.
+
+Agent skills are another way to extending an AI agent's capabilities. While MCP helps in agents communicating with external systems. Skills are a way of organizing instructions, knowledge, and scripts written by you. By default the domain expertise of any agent depends on the model powering it, which indirectly depends on the data on which the model is trained on. For most of our tasks, we have all the domain expertise and data available at our disposal, but we just happen to be lazy to do the task 🙃. 
+
+In that case, a brute force approach will be to dump all the data and scripts at our end in to the prompt. But, that leads to a problem very well known in the LLM space as the "Needle in the haystack" problem. Which basically means, as the input sequence length approaches the context window of the model. The ability of the model to process relevant facts decreases. So, it's always a good practise to try to maintain the input sequence length as small as possible. Here, finding the relevant facts is analogous to finding a needle in a haystack.
+
+So, the engineers at Anthropic thought what if we introduce a standard way of organizing data in to small, portable folders that the agent can load on demand. This gives the agents:
+1. Domain expertise - information and tools to understand and work in a particular domain
+2. Shareable knowledge - skills once created can distributed among teams
+3. Cross product reuse - since agent skills are a open standard, a skill created in one agent can be reused in any other agent
+
+Skills are extremely powerful when it comes to cost savings and work efficiency, to an extent that one Anthropic engineer famously said, "Don't build agents, build skills instead".
+
+Here is my laymans guide to agent skills 🫣
+
+A skill is just a folder containing the following files:
+
+expense-report/
+├── SKILL.md        ← required: name, description, instructions
+├── scripts/        ← optional: code the agent can run
+├── references/     ← optional: extra docs, read only if needed
+└── assets/         ← optional: templates and images
+
+The SKILL.md file has two parts:
+1. The first is a name and a short description, which tell the agent what the skill does and when to use it. 
+2. The second is the instructions themselves: plain-language steps, examples, and edge cases. 
+
+The rest of the folder contents are optional, but in my experience the scripts folder is particularly useful. Scripts folder allows you define code files or functions that your agent can call when required. In a sense, it allows you to define custom tools that your agent can use while making use of that skill.
+
+How will an agent use this skill ?
+Skills rely on a principle called progressive disclosure. The agent doesn't read everything at once. It works in stages (Agent Skills overview):
+
+1. Discovery: At startup, the agent sees only each skill's name and description. That's a small amount of information per skill, so it can know about many skills at once.
+2. Activation: When your request matches a skill's description, the agent opens the full instructions.
+3. Execution: The agent follows the steps and pulls in extra files or scripts only when the task requires them.
+
+Think of a well-organized book. You read the table of contents first, then the relevant chapter, and only then the appendix if you need the detail.
+
+Since agent skills are an open standard, a skill created can be used across agents. A skill is just a folder, so you can always share it with your team or colleagues as a zip file. It's as simple as that with zero drama. 
+
+Skills can also be managed in version control like Git. This is particularly useful, when multiple people are updating the same skill at the same time or even to revert back to previous change if required.
+
+uff..I talk so much about skills. You can tell I'm a huge fan of agent skills, they really changed the way I work. I highly recommend you try agent skills. 
+
+To know more about skills, please refer this [site](https://agentskills.io/home)
+
+**I know I didn't do justice to MCP and agent skills, both topics deserve a separate blog on thier own. But the main aim of this blog is to introduce the concepts to the reader. For indepth understanding about the concepts on how to configure MCP and how to create agent skills, please refer the cited official web pages.**
+
+Here's is my hot take,
+> Every organization has to maintain a centralized MCP registry and Skills repository, which are regularly kept up to date. Teams inside the org can utilize these resources with their agents to reduce their manual effort up to 70%.
+
+I hope you, the reader loved this blog. Any feedback, suggestions, etc. feel free to drop them to my inbox.
+
+My next blog **Agentic Wonderland-2** will be a practical one, where we create an agent from scratch using python, using the principles we learnt above.
+
+Thank you so much for reading, see you again in my next blog!
+
+
 
 
 
