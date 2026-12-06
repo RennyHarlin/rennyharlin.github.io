@@ -12,7 +12,7 @@ For a while, it seems the solution to every human problem is an agent.
 
 But, honestly how many of us really understand what an agent really is ?
 
-We've been using AI agents right and left to get our works done quickly, say it be coding, writing, working with docs, or sometimes even to analyze data. Knowing how agents works helps you optimize your work for token efficiency, as well as get the output you desired.
+We've been using AI agents right and left to get our works done quickly, say it be coding, writing, working with docs, or sometimes even to analyse data. Knowing how agents works helps you optimize your work for token efficiency, as well as get the output you desired.
 
 In this blog, I'm going to tell you what exactly an AI agent really is, and how to use one efficiently to get your works done quickly without compromising on quality. 
 
@@ -88,7 +88,7 @@ The important point is that the agent decides when to use these tools rather tha
 
 ### Context
 
-Any harness out there sandwiches the user's query with some extra information before passing it to the model for decision making. Let's what these extra pieces of information are:
+Any harness out there sandwiches the user's query with some extra information before passing it to the model for decision making. Let's see what these extra pieces of information are:
 1. System instructions - Some agent role, behaviour, or rules configured by the user
 2. Conversation history - Previous user messages and model responses. Sometimes the history can get incredibly long enough to sometimes take up a significant chunk of the context window of the model. In that case, the history is compacted by summarization to retain only relevant facts.
 3. Tool defnitions - Available tools and their input schemas
