@@ -55,8 +55,6 @@ The harness is the orchestrator for the agent. An anology to think about the har
 
 A single harness can work with any model. Github Copilot is an example of a harness, it works with any model we choose, the underlying orchestration process for any model remains same. Other examples include claude code, codex, pi, hermes etc. 
 
-The harness is the environement where the agent operates...something that showed up in my mind just while writing this is what if the harness was a docker image where the tooling, permissions, and security can be controlled by docker files 🤔 Quite some thinking to do there..engineers if you are reading throw some of your views to my inbox (harlinblog@gmail.com)
-
 ### Memory
 Memory is one the integral parts of an agent. We have multiple harnesses out there. But, some harnesses give us the desired results but others don't, why ? 
 One possible reason is the quality of context available to them. You would have already seen in my previous blog, how context is important for an LLM to give us the desired output. 
