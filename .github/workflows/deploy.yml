@@ -22,6 +22,8 @@ jobs:
       - uses: withastro/action@v6
         with:
           node-version: 24
+          # Cached Markdown can retain math HTML from an older KaTeX version.
+          cache: false
 
   deploy:
     needs: build
